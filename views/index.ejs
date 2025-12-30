@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  Home page
+
+  <ul>
+    <% pokemon.forEach(p => { %>
+      <li><%= p.name %></li>
+    <% }); %>
+
+  </ul>
+  <ul>
+    <% categories.forEach(c => { %>
+      <li><%= c.name %></li>  
+    <% }); %>
+  </ul>
+  <div>
+    <a href="categories">
+      Pokemon types
+    </a>
+    <a href="pokemons">Pokemons</a>
+  </div>
+</body>
+</html>

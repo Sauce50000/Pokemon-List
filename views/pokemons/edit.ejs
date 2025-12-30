@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h1>Edit Pokemon</h1>
+        <form action="/pokemons/update/<%= pokemon.id %>?_method=PUT" method="POST">
+            <label for="name">Pokemon Name:</label>
+            <input type="text" id="name" name="name" value="<%= pokemon.name %>" required>
+
+            <% categories.forEach(cat=> { %>
+                <label>
+                    <%= cat.name %>
+                </label>
+
+            <input type="checkbox" name="categories[]" value="<%= cat.id %>" <%=pokemonCategories.includes(cat.id)
+                ? 'checked' : '' %>/>
+
+            <% }) %>
+            <button type="submit">Update Pokemon</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

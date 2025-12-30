@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!-- test -->
+
+    <div>
+        <h1>Edit Category</h1>
+        <form action="/categories/update/<%= category.id %>?_method=PUT" method="POST">
+            <label for="name">Category Name:</label>
+            <input type="text" id="name" name="name" value="<%= category.name %>" required>
+             <div>
+                <label for="categoryDescription">Description</label>
+                <textarea id="categoryDescription" name="description" placeholder="Enter description" rows="4" required><%= category.description %></textarea>
+            </div>
+            <button type="submit">Update Category</button>
+        </form>
+    </div>
+
+</body>
+</html>

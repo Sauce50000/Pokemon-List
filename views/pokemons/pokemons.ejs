@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <% pokemons.forEach(pokemon=> { %>
+        <div>
+            <a href="pokemons/view/<%= pokemon.id %>">
+                <h2>
+                    <%= pokemon.name %>
+                </h2>
+                <p>
+                    ID: <%= pokemon.id %>
+                </p>
+            </a>
+        </div>
+        <a href="pokemons/update/<%= pokemon.id %>">Edit</a>
+        <a href="pokemons/delete/<%= pokemon.id %>">Delete</a>
+        <% }); %>
+
+            <div>
+                <form action="pokemons/create" method="POST">
+                    <fieldset>
+
+                        <legend>Add New pokemon</legend>
+
+                        <div>
+                            <label for="pokemonName">Name</label>
+                            <input type="text" id="pokemonName" name="name" placeholder="Enter Pokemon Name" required>
+                        </div>
+
+                        <% categories.forEach(cat=> { %>
+                            <label>
+                                <input type="checkbox" name="categories[]" value="<%= cat.id %>" />
+                                <%= cat.name %>
+                            </label>
+                            <% }) %>
+
+                                <button type="submit">Add</button>
+                                <button type="reset">Clear</button>
+
+                    </fieldset>
+                </form>
+            </div>
+</body>
+
+</html>

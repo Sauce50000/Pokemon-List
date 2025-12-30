@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div>
+        <div>
+            <!-- make this section like tiles/cards with images to show all categories -->
+            <ul>
+                <% categories.forEach(c=> { %>
+                    <li>
+                        <div style="display: inline-block; position: relative;">
+                            <%= c.name %>
+                                <div
+                                    style="display: none; position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ccc; padding: 8px; border-radius: 4px; white-space: nowrap; z-index: 10;">
+                                    <%= c.description %>
+                                </div>
+                                <style>
+                                    div:hover>div {
+                                        display: block !important;
+                                    }
+                                </style>
+                        </div>
+
+                        <a href="categories/update/<%= c.id %>">Edit</a>
+                        <a href="categories/delete/<%= c.id %>">Remove</a>
+                    </li>
+
+                    <% }); %>
+            </ul>
+
+        </div>
+
+        <form action="categories/create" method="POST">
+            <fieldset>
+                <legend>Add New Category</legend>
+
+                <div>
+                    <label for="categoryName">Type Name</label>
+                    <input type="text" id="categoryName" name="name" placeholder="Enter Pokemon Type" required>
+                </div>
+
+                <div>
+                    <label for="categoryDescription">Description</label>
+                    <textarea id="categoryDescription" name="description" placeholder="Enter description" rows="4"
+                        required></textarea>
+                </div>
+
+                <button type="submit">Add</button>
+                <button type="reset">Clear</button>
+            </fieldset>
+        </form>
+
+    </div>
+
+</body>
+
+</html>
